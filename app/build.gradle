@@ -2,6 +2,8 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.serialization)
+    alias(libs.plugins.kotlin.kapt)
+    alias(libs.plugins.kotlin.parcelize)
 }
 
 android {
@@ -54,6 +56,11 @@ dependencies {
     implementation libs.glide
     implementation libs.asynchttpclient
     implementation libs.androidx.recyclerview
+
+    implementation libs.androidx.room.runtime
+    implementation libs.androidx.room.ktx
+    kapt libs.androidx.room.compiler
+    implementation libs.androidx.fragment.ktx
 
     testImplementation libs.junit
     androidTestImplementation libs.androidx.junit
